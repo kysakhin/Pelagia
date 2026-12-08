@@ -73,6 +73,29 @@ Notes:
 - The code currently reads `NEON_DEV_DATABASE_URL`.
 - `services/NeondbService.py` raises an error message mentioning `NEON_DATABASE_URL`, but the actual variable used is `NEON_DEV_DATABASE_URL`.
 
+### Local testing on a Claude subscription (no inference credits)
+
+`dev/claude_shim.py` is a small OpenAI-compatible server that answers each
+chat-completions request by running headless `claude -p` (Claude Code CLI,
+logged in to your subscription). Tool calls are supported via structured
+output. It is slow (~5–10 s per LLM call) and meant for local dev only.
+
+```bash
+python dev/claude_shim.py   # 127.0.0.1:8787
+```
+
+```env
+LLM_PROVIDER=opencode
+OPENCODE_BASE_URL=http://127.0.0.1:8787/v1
+OPENCODE_API_KEY=local
+LLM_MODEL=haiku            # or sonnet / opus
+LLM_TIMEOUT_S=180
+```
+
+The shim strips `ANTHROPIC_API_KEY` from the CLI's environment so calls use
+the subscription, and runs it in an empty temp dir with no tools, MCP servers
+or settings. Set `CLAUDE_SHIM_LOG=1` to log the prompts it sends.
+
 ## Run The API
 
 ```bash

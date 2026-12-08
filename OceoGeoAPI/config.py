@@ -20,3 +20,7 @@ LLM_MODEL = os.getenv("LLM_MODEL") or OPENROUTER_MODEL
 # Reasoning effort for the SQL-writing step on models that support it
 # ("minimal" | "low" | "medium" | "high"). Higher = better SQL, slower.
 LLM_SQL_REASONING_EFFORT = os.getenv("LLM_SQL_REASONING_EFFORT", "low")
+
+# Per-call LLM timeout in seconds. Raise it (e.g. 180) when using the local
+# claude -p shim (dev/claude_shim.py), which is slower than a hosted API.
+LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "30"))

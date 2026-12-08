@@ -10,6 +10,7 @@ from config import (
     LLM_MODEL,
     LLM_PROVIDER,
     LLM_SQL_REASONING_EFFORT,
+    LLM_TIMEOUT_S,
     OPENCODE_API_KEY,
     OPENCODE_BASE_URL,
     OPENROUTER_API_KEY,
@@ -337,7 +338,7 @@ def _correction_message(question: str, failed_query: str, error: str) -> str:
 _OPENCODE_RESPONSES_PREFIXES = ("gpt-", "grok-", "muse-")
 
 _RETRY_KWARGS = dict(retries=2, delay_between_retries=1, exponential_backoff=True)
-_LLM_TIMEOUT_S = 30.0
+_LLM_TIMEOUT_S = LLM_TIMEOUT_S
 
 
 def make_model(max_tokens: int, reasoning_effort: str | None = None) -> Model:
